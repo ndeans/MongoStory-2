@@ -12,9 +12,9 @@ load_dotenv()
 class MongoDBConfig:
     """MongoDB connection configuration"""
     def __init__(self):
-        self.host = os.getenv('MONGODB_HOST', 'localhost')
+        self.host = os.getenv('MONGODB_HOST', 'vortex')
         self.port = int(os.getenv('MONGODB_PORT', 27017))
-        self.database = os.getenv('MONGODB_DATABASE', 'testdb')
+        self.database = os.getenv('MONGODB_DATABASE', 'Raven-1')
         self.username = os.getenv('MONGODB_USERNAME', None)
         self.password = os.getenv('MONGODB_PASSWORD', None)
         self.auth_source = os.getenv('MONGODB_AUTH_SOURCE', 'admin')
@@ -29,11 +29,11 @@ class MongoDBConfig:
 class MariaDBConfig:
     """MariaDB/MySQL connection configuration"""
     def __init__(self):
-        self.host = os.getenv('MARIADB_HOST', 'localhost')
+        self.host = os.getenv('MARIADB_HOST', 'vortex')
         self.port = int(os.getenv('MARIADB_PORT', 3306))
-        self.database = os.getenv('MARIADB_DATABASE', 'testdb')
-        self.username = os.getenv('MARIADB_USERNAME', 'root')
-        self.password = os.getenv('MARIADB_PASSWORD', '')
+        self.database = os.getenv('MARIADB_DATABASE', 'raven_1')
+        self.username = os.getenv('MARIADB_USERNAME', 'bambam')   
+        self.password = os.getenv('MARIADB_PASSWORD', 'bambam')
         self.charset = os.getenv('MARIADB_CHARSET', 'utf8mb4')
     
     def get_connection_params(self):
@@ -46,3 +46,4 @@ class MariaDBConfig:
             'password': self.password,
             'charset': self.charset
         }
+
